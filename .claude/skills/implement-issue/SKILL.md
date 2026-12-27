@@ -25,7 +25,7 @@ Extract: title, body, labels, and comments. Identify affected areas and any spec
 **Check labels first** (authoritative):
 - Labels containing `frontend`, `fe`, `ui` → **FE**
 - Labels containing `backend`, `be`, `api` → **BE**
-- Labels containing `infrastructure`, `ops` → **Infra**
+- Labels containing `infrastructure`, `ops`, `ci-cd` → **Infra**
 - Multiple matching labels → combine scopes
 - No matching labels → scan title + body for keywords:
   - FE signals: component, style, token, CSS, page, layout, UI, design, frontend validation
