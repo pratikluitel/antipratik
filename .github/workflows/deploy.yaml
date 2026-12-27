@@ -94,13 +94,6 @@ jobs:
           filters: |
             sidequests:
               - 'sidequests/**'
-            
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy <YOUR_BUILD_OUTPUT_DIR> --project-name=<YOUR_PROJECT_NAME>
 
       - name: Publish sidequests to Cloudflare Pages
         if: steps.filter.outputs.sidequests == 'true'
