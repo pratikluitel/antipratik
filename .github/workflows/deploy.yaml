@@ -94,13 +94,18 @@ jobs:
           filters: |
             sidequests:
               - 'sidequests/**'
-
-      - name: Publish sidequests to Cloudflare Pages
-        if: steps.filter.outputs.sidequests == 'true'
-        uses: cloudflare/pages-action@v1
+            
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: antipratik-sidequests
-          directory: sidequests
-          branch: master
+          command: pages deploy <YOUR_BUILD_OUTPUT_DIR> --project-name=<YOUR_PROJECT_NAME>
+
+      - name: Publish sidequests to Cloudflare Pages
+        if: steps.filter.outputs.sidequests == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy sidequests --project-name=antipratik-sidequests --branch=master
